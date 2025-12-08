@@ -1,216 +1,468 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Santhosh V S — Portfolio</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Santhosh VS — Portfolio (Premium)</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root{
-      --bg:#0f1724; --card:#0b1220; --muted:#9aa6b2; --accent:#4f46e5; --glass:rgba(255,255,255,0.04);
-      --radius:14px; --max-width:1100px; --pad:20px;
-      color-scheme: dark;
+      /* Color system */
+      --bg-900: #060710;
+      --bg-800: #091226;
+      --surface: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.025);
+      --muted: #9fb2cc;
+      --text: #e9f2ff;
+      --accent-a: #4f96ff;   /* blue */
+      --accent-b: #7b61ff;   /* violet */
+      --accent-c: #00e0c6;   /* teal */
+      --shadow: 0 10px 30px rgba(2,6,23,0.7);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --glass-border: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
     }
+
+    /* Reset & base */
     *{box-sizing:border-box}
-    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Arial; margin:0; background:linear-gradient(180deg,#071028 0%, #08122a 100%); color:#e6eef6; -webkit-font-smoothing:antialiased}
-    .container{max-width:var(--max-width); margin:36px auto; padding:24px}
-    header{display:flex;gap:20px;align-items:center}
-    .avatar{width:110px;height:110px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:white}
-    .intro{flex:1}
-    h1{margin:0;font-size:28px;letter-spacing:-0.5px}
-    p.lead{margin:6px 0;color:var(--muted)}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,sans-serif;background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(79,150,255,0.06), transparent 6%),
+      linear-gradient(180deg,var(--bg-800) 0%, var(--bg-900) 60%); color:var(--text); -webkit-font-smoothing:antialiased;}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
 
-    .grid{display:grid;grid-template-columns:1fr 340px;gap:24px;margin-top:26px}
-    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 22px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
-    .section-title{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+    /* Layout */
+    header{position:fixed;left:0;right:0;top:16px;padding:10px 28px;z-index:1000;display:flex;justify-content:center;pointer-events:none}
+    .nav-inner{pointer-events:auto;max-width:1150px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:14px;border:1px solid var(--glass-border);box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand .mark{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px;box-shadow:0 8px 30px rgba(79,150,255,0.12)}
+    .brand .title{line-height:1}
+    .brand .title .name{font-weight:700; font-size:16px}
+    .brand .title .role{font-size:12px;color:var(--muted)}
 
-    /* Left column */
-    .about .meta{display:flex;gap:10px;flex-wrap:wrap}
-    .skills-list{display:flex;gap:8px;flex-wrap:wrap}
-    .skill-pill{background:var(--glass);padding:8px 10px;border-radius:8px;color:var(--muted);font-size:13px}
+    nav .links{display:flex;gap:16px;align-items:center}
+    nav .links a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600;transition:all .22s ease}
+    nav .links a:hover{color:var(--text); background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
 
-    .projects{display:flex;flex-direction:column;gap:12px}
-    .proj{display:grid;grid-template-columns:1fr 180px;gap:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:14px;border-radius:10px}
-    .proj h3{margin:0 0 6px 0}
-    .proj .meta{font-size:13px;color:var(--muted)}
-    .screenshot{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:8px;min-height:110px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+    /* Hero area */
+    main{max-width:1150px;margin:96px auto 40px;padding:28px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;min-height:72vh}
+    @media (max-width:980px){ .hero{grid-template-columns:1fr} .hero-right{order:-1} }
 
-    /* Right column */
-    .contact-list{display:flex;flex-direction:column;gap:8px}
-    .contact-item{display:flex;gap:12px;align-items:center}
-    .contact-item a{color:#dbeafe;text-decoration:none}
+    .intro{
+      padding:40px;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border); box-shadow: 0 18px 45px rgba(2,6,23,0.55); position:relative; overflow:visible;
+      transform-style:preserve-3d;
+    }
 
-    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+    .intro:before{
+      content:'';position:absolute;inset:-2px;border-radius:22px;
+      background:linear-gradient(90deg, rgba(79,150,255,0.06), rgba(123,97,255,0.04), rgba(0,224,198,0.03));
+      filter:blur(30px);opacity:0.6;z-index:0;pointer-events:none;
+    }
+
+    .intro .eyebrow{display:flex;gap:10px;align-items:center;margin-bottom:10px;z-index:1;position:relative}
+    .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));box-shadow:0 6px 20px rgba(79,150,255,0.12)}
+    .intro h1{font-size:36px;margin:0 0 6px 0;z-index:1;position:relative}
+    .intro h1 .accent{background:linear-gradient(90deg,var(--accent-a),var(--accent-b)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .intro p.lead{color:var(--muted);margin:12px 0 20px 0;z-index:1;position:relative;max-width:60ch}
+
+    .cta-row{display:flex;gap:12px;align-items:center;z-index:1}
+    .btn-primary{background:linear-gradient(90deg,var(--accent-a),var(--accent-b));padding:12px 18px;border-radius:12px;color:#021127;font-weight:700;box-shadow:0 8px 30px rgba(79,150,255,0.14);border:none;cursor:pointer}
+    .btn-ghost{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);color:var(--muted);background:transparent;cursor:pointer}
+
+    .skill-chips{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+    .chip{padding:8px 12px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:var(--muted);font-weight:600;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Hero right floating 3D card */
+    .hero-right{transform-style:preserve-3d; perspective:1200px}
+    .glass-card{
+      height:100%;
+      padding:20px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border); box-shadow:var(--shadow); position:relative; overflow:hidden;
+      transition:transform .36s cubic-bezier(.2,.9,.2,1);
+      transform:translateZ(0) translateY(0);
+    }
+    .glass-card:hover{transform:translateY(-10px) rotateX(6deg) rotateY(-4deg) translateZ(8px)}
+    .avatar{width:78px;height:78px;border-radius:14px;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:20px;box-shadow:0 12px 30px rgba(79,150,255,0.08)}
+    .meta{margin-left:12px}
+    .meta .name{font-weight:700}
+    .meta .job{color:var(--muted);font-size:13px;margin-top:2px}
+
+    .socials{display:flex;gap:10px;margin-top:14px}
+    .social{padding:8px 10px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent); color:var(--muted);font-weight:700;border:1px solid rgba(255,255,255,0.03)}
+    .social:hover{color:#fff; box-shadow:0 10px 30px rgba(79,150,255,0.08)}
+
+    /* Floating shapes */
+    .float-shape{
+      position:absolute;border-radius:12px;z-index:0;filter:blur(18px);opacity:0.12;pointer-events:none;
+    }
+    .shape-a{width:260px;height:140px;right:-40px;top:-30px;background:linear-gradient(90deg,var(--accent-a),var(--accent-b))}
+    .shape-b{width:160px;height:160px;left:-40px;bottom:-40px;background:linear-gradient(90deg,var(--accent-b),var(--accent-c))}
+
+    /* Sections */
+    section{margin-top:28px}
+    .section-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .section-title h2{margin:0;font-size:20px;color:var(--text)}
+    .section-sub{color:var(--muted);font-size:13px}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:16px}
+
+    .card{
+      position:relative;padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006));border:1px solid var(--glass-border);
+      box-shadow:0 12px 30px rgba(2,6,23,0.55);overflow:hidden;transition:all .28s ease;
+    }
+    .card:hover{transform:translateY(-10px); box-shadow:0 24px 60px rgba(2,6,23,0.7)}
+    .card h3{margin:6px 0 8px 0}
+    .muted{color:var(--muted); font-size:14px}
+
+    .project-cta{display:flex;gap:10px; margin-top:12px}
+    .tag{display:inline-block;padding:6px 10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));color:var(--muted);font-weight:700;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+    .contact-box{display:flex;flex-direction:column;gap:6px}
+
+    /* Footer */
+    footer{text-align:center;margin-top:36px;padding:26px 12px;color:var(--muted);font-size:13px}
+
+    /* Typewriter mini */
+    .typewrap{display:inline-block;position:relative}
+    .cursor{display:inline-block;width:2px;height:1.2rem;background:var(--accent-b);vertical-align:middle;margin-left:6px;animation:blink 1s steps(2) infinite}
+    @keyframes blink{50%{opacity:0}}
 
     /* Responsive */
-    @media (max-width:900px){
-      .grid{grid-template-columns:1fr}
-      .proj{grid-template-columns:1fr}
-      .avatar{width:86px;height:86px;font-size:20px}
+    @media (max-width:980px){
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .grid-2{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      header{top:10px;padding:6px}
+      .nav-inner{padding:8px}
+      .hero{grid-template-columns:1fr}
+      .hero-right{margin-top:18px}
+      .grid-3{grid-template-columns:1fr}
+      .section-title{flex-direction:column;align-items:flex-start;gap:6px}
+      .contact-grid{grid-template-columns:1fr}
     }
 
-    /* small helpers */
-    .muted{color:var(--muted)}
-    .tag{display:inline-block;background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:12px}
-    a.button{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:600}
+    /* reveal animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.show{opacity:1;transform:none}
   </style>
 </head>
+
 <body>
-  <div class="container">
-    <header>
-      <div class="avatar">SV</div>
-      <div class="intro">
-        <h1>Santhosh V S</h1>
-        <p class="lead">Motivated AI & Data Science professional with strong programming skills in Java and Python, foundational experience in data analysis and digital marketing, and a passion for building data-driven solutions.</p>
-        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
-          <a class="tag" href="https://github.com/Santhosh616" target="_blank">GitHub</a>
-          <a class="tag" href="https://www.linkedin.com/in/santhosh-vs14" target="_blank">LinkedIn</a>
-          <a class="tag" href="mailto:santhoshsss2005@gmail.com">Email</a>
-          <span class="tag">+91 87547 78003</span>
+
+  <!-- NAV -->
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="mark">SV</div>
+        <div class="title">
+          <div class="name">Santhosh VS</div>
+          <div class="role">Web • Java • Marketing</div>
         </div>
       </div>
-    </header>
 
-    <div class="grid">
-      <!-- LEFT -->
-      <div>
-        <section class="card about">
-          <div class="section-title">About Me</div>
-          <p>I am an aspiring <strong>AI & Data Science</strong> professional skilled in Python, Java, machine learning fundamentals, and data analytics. I enjoy building solutions that combine analytical thinking with creative problem-solving. Interests include Web Development, Data Science & Analytics (Big Data, Data Visualization), and Digital Marketing.</p>
-          <div style="margin-top:12px">
-            <div class="section-title">Objective</div>
-            <p class="muted">Eager to apply machine learning techniques and analytical thinking to develop innovative, data-driven solutions that contribute to organizational growth and real-world impact.</p>
-          </div>
-        </section>
-
-        <section class="card" style="margin-top:16px">
-          <div class="section-title">Skills</div>
-          <div style="display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap">
-            <div style="flex:1">
-              <div class="muted">Technical</div>
-              <div class="skills-list" style="margin-top:8px">
-                <span class="skill-pill">Python</span>
-                <span class="skill-pill">Java</span>
-                <span class="skill-pill">MySQL</span>
-                <span class="skill-pill">MongoDB</span>
-                <span class="skill-pill">Power BI</span>
-                <span class="skill-pill">Canva</span>
-                <span class="skill-pill">Git</span>
-                <span class="skill-pill">Linux</span>
-              </div>
-            </div>
-            <div style="width:220px">
-              <div class="muted">Soft Skills</div>
-              <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
-                <span class="skill-pill">Collaboration</span>
-                <span class="skill-pill">Quick Learner</span>
-                <span class="skill-pill">Adaptability</span>
-                <span class="skill-pill">Creative Thinking</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="card" style="margin-top:16px">
-          <div class="section-title">Projects</div>
-          <div class="projects">
-            <article class="proj">
-              <div>
-                <h3>Fake News Detection (Python)</h3>
-                <div class="meta">Machine learning · NLP · Classification</div>
-                <p style="margin-top:8px">Collected dataset from Kaggle and performed preprocessing. Extracted features (frequencies, semantic features, sentiment scores). Trained models using TF-IDF, Count Vectorizer and Logistic Regression.</p>
-                <p class="muted" style="margin-top:8px"><strong>Outcome:</strong> Achieved <strong>93.05% accuracy</strong>.</p>
-                <div style="margin-top:8px;font-size:13px;color:var(--muted)"><strong>Tools:</strong> Python, TF-IDF, Logistic Regression, Kaggle dataset</div>
-              </div>
-              <div class="screenshot">[Screenshot placeholder: model/accuracy graph]</div>
-            </article>
-
-            <article class="proj">
-              <div>
-                <h3>Online Chatbot for Airplane Booking</h3>
-                <div class="meta">React.js · Chatbot · Web UI</div>
-                <p style="margin-top:8px">Built an interactive chatbot to help users book, view, and cancel airplane tickets. Designed a React.js homepage UI and implemented flows for selecting flights, confirming bookings, and checking ticket status.</p>
-                <div style="margin-top:8px;font-size:13px;color:var(--muted)"><strong>Role:</strong> UI design, chatbot flow, integration</div>
-              </div>
-              <div class="screenshot">[Screenshot placeholder: homepage & conversation flow]</div>
-            </article>
-
-          </div>
-        </section>
-
-        <section class="card" style="margin-top:16px">
-          <div class="section-title">Experience</div>
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div>
-              <strong>Illusiview Immersive Solutions Technology</strong>
-              <div class="muted">Digital Marketing Intern — June 2024 to July 2024</div>
-              <p style="margin-top:8px">Completed a two-week internship focused on digital marketing and lead generation. Collaborated with team members on social media marketing initiatives and gained practical experience in campaign strategies.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="card" style="margin-top:16px;margin-bottom:18px">
-          <div class="section-title">Education</div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <div>
-              <strong>B.Tech — Artificial Intelligence and Data Science</strong>
-              <div class="muted">Dr. Mahalingam College of Engineering and Technology — CGPA: 7.5 (till VI semester) • June 2026</div>
-            </div>
-            <div>
-              <strong>HSC</strong>
-              <div class="muted">Shenbagam Matric Higher Secondary School — 74% • March 2022</div>
-            </div>
-            <div>
-              <strong>SSLC</strong>
-              <div class="muted">Shenbagam Matric Higher Secondary School — 67.6% • March 2020</div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- RIGHT -->
-      <aside>
-        <div class="card">
-          <div class="section-title">Contact</div>
-          <div class="contact-list">
-            <div class="contact-item"><strong>Email:</strong>&nbsp;<a href="mailto:santhoshsss2005@gmail.com">santhoshsss2005@gmail.com</a></div>
-            <div class="contact-item"><strong>Phone:</strong>&nbsp;<a href="tel:+918754778003">+91 87547 78003</a></div>
-            <div class="contact-item"><strong>LinkedIn:</strong>&nbsp;<a href="https://www.linkedin.com/in/santhosh-vs14" target="_blank">linkedin.com/in/santhosh-vs14</a></div>
-            <div class="contact-item"><strong>GitHub:</strong>&nbsp;<a href="https://github.com/Santhosh616" target="_blank">github.com/Santhosh616</a></div>
-            <div class="contact-item"><strong>LeetCode:</strong>&nbsp;<a href="https://leetcode.com/u/SANTHOSH%20VS/" target="_blank">leetcode.com/u/SANTHOSH VS/</a></div>
-          </div>
+      <nav>
+        <div class="links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#edu">Education</a>
+          <a href="#contact">Contact</a>
         </div>
-
-        <div class="card" style="margin-top:16px">
-          <div class="section-title">Certifications</div>
-          <ul style="margin:0;padding-left:18px;color:var(--muted)">
-            <li>Python for Data Science — Cognitive Class</li>
-            <li>Digital Marketing Certification</li>
-            <li>Spoken Tutorial — LINUX (84.44%)</li>
-          </ul>
-        </div>
-
-        <div class="card" style="margin-top:16px">
-          <div class="section-title">Interests</div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <span class="skill-pill">Web Development</span>
-            <span class="skill-pill">Data Science & Analytics</span>
-            <span class="skill-pill">Digital Marketing</span>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:16px">
-          <div class="section-title">Download / Actions</div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <a class="button" href="mailto:santhoshsss2005@gmail.com?subject=Portfolio%20Enquiry">Contact Me</a>
-            <a style="margin-top:6px" class="tag" href="#">Download PDF (to be generated)</a>
-          </div>
-        </div>
-      </aside>
+      </nav>
     </div>
+  </header>
 
-    <footer>
-      Built with care • Santhosh V S • Email: <a href="mailto:santhoshsss2005@gmail.com">santhoshsss2005@gmail.com</a>
+  <!-- MAIN -->
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="intro reveal" data-delay="80">
+        <div class="eyebrow">
+          <div class="dot"></div>
+          <div class="muted">Engineering Student • Web Developer</div>
+        </div>
+
+        <h1>Hi — I’m <span class="accent">Santhosh</span></h1>
+
+        <p class="lead">
+          I build <strong>clean, performant web apps</strong> and create delightful UX.  
+          I work with Java, full-stack web tech, and machine learning — focusing on clarity & maintainability.
+          <span class="typewrap"><span id="typed"></span><span class="cursor"></span></span>
+        </p>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="#projects">Explore Projects</a>
+          <a class="btn-ghost" href="https://github.com/Santhosh616" target="_blank">GitHub</a>
+          <a class="btn-ghost" href="https://www.linkedin.com/in/santhosh-vs14" target="_blank">LinkedIn</a>
+        </div>
+
+        <div class="skill-chips" style="margin-top:18px">
+          <div class="chip">Java</div>
+          <div class="chip">React</div>
+          <div class="chip">Python</div>
+          <div class="chip">ML / NLP</div>
+          <div class="chip">Git • CI/CD</div>
+        </div>
+      </div>
+
+      <div class="hero-right reveal" data-delay="160">
+        <div class="glass-card" id="card">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="avatar">SV</div>
+            <div class="meta">
+              <div class="name">Santhosh VS</div>
+              <div class="job muted">Web Developer • Java</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted);font-size:14px">Kerala, India · Open to internships & collaborations</div>
+
+          <div class="socials">
+            <a class="social" href="mailto:santhoshsss2005@gmail.com">Email</a>
+            <a class="social" href="https://github.com/Santhosh616" target="_blank">GitHub</a>
+            <a class="social" href="https://www.linkedin.com/in/santhosh-vs14" target="_blank">LinkedIn</a>
+          </div>
+
+          <div style="height:10px"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div class="tag">AI & DS</div>
+            <div class="tag">Web Apps</div>
+            <div class="tag">NLP</div>
+          </div>
+
+          <!-- subtle floating shapes -->
+          <div class="float-shape shape-a"></div>
+          <div class="float-shape shape-b"></div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal" data-delay="200">
+      <div class="section-title">
+        <h2>About Me</h2>
+        <div class="section-sub">Background & Approach</div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <p class="muted">
+          I am an engineering student specializing in Artificial Intelligence & Data Science and a hands-on web developer.
+          I love building production-ready applications using Java, React, and Python. My approach mixes practical engineering
+          with user-centred design — I focus on readable code, clear APIs, and interfaces that are joyful to use.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal" data-delay="240">
+      <div class="section-title">
+        <h2>Skills</h2>
+        <div class="section-sub">Technologies & tools I rely on</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Programming</h3>
+          <div class="muted">Java · Python · C</div>
+        </div>
+
+        <div class="card">
+          <h3>Frontend</h3>
+          <div class="muted">HTML · CSS · JavaScript · React</div>
+        </div>
+
+        <div class="card">
+          <h3>Data & ML</h3>
+          <div class="muted">Pandas · Scikit-Learn · TF (basics)</div>
+        </div>
+
+        <div class="card">
+          <h3>Databases</h3>
+          <div class="muted">MySQL · MongoDB</div>
+        </div>
+
+        <div class="card">
+          <h3>Tools</h3>
+          <div class="muted">Git · GitHub · VS Code</div>
+        </div>
+
+        <div class="card">
+          <h3>Soft Skills</h3>
+          <div class="muted">Communication · Teamwork · Problem Solving</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal" data-delay="280">
+      <div class="section-title">
+        <h2>Projects</h2>
+        <div class="section-sub">Selected work</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Fake News Detection (ML)</h3>
+          <p class="muted">TF-IDF + classical ML approach resulting in strong accuracy on test sets. Built with Python and scikit-learn.</p>
+          <div class="project-cta">
+            <a class="tag" href="https://github.com/Santhosh616" target="_blank">Code</a>
+            <a class="tag" href="#">Write-up</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Airline Ticket Chatbot</h3>
+          <p class="muted">Rule-based conversational assistant for booking and scheduling tasks, with simple fallback and slot filling.</p>
+          <div class="project-cta">
+            <a class="tag" href="https://github.com/Santhosh616" target="_blank">Code</a>
+            <a class="tag" href="#">Demo</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Portfolio Website</h3>
+          <p class="muted">This portfolio — design-first, responsive, and focused on clarity and presentation.</p>
+          <div class="project-cta">
+            <a class="tag" href="#">Live</a>
+            <a class="tag" href="https://github.com/Santhosh616" target="_blank">Repo</a>
+          </div>
+        </div>
+
+
+
+    <!-- EDUCATION -->
+    <section id="edu" class="reveal" data-delay="320">
+      <div class="section-title">
+        <h2>Education</h2>
+        <div class="section-sub">Academic highlights</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><h3>B.Tech — AI & DS</h3><div class="muted">Dr Mahalingam College of Engineering and Technology</div></div>
+        <div class="card"><h3>Certifications</h3><div class="muted">Python · ML · Git & GitHub</div></div>
+        <div class="card"><h3>Internship</h3><div class="muted">Illusiview Immersive Solutions — Marketing</div></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal" data-delay="360">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <div class="section-sub">Let's connect</div>
+      </div>
+
+      <div class="card">
+        <div class="contact-grid">
+          <div class="contact-box">
+            <strong>Email</strong>
+            <a href="mailto:santhoshsss2005@gmail.com">santhoshsss2005@gmail.com</a>
+          </div>
+
+          <div class="contact-box">
+            <strong>Phone</strong>
+            <a href="tel:+918754778003">+91 87547 78003</a>
+          </div>
+
+          <div class="contact-box">
+            <strong>GitHub</strong>
+            <a href="https://github.com/Santhosh616" target="_blank">github.com/Santhosh616</a>
+          </div>
+
+          <div class="contact-box">
+            <strong>LinkedIn</strong>
+            <a href="https://www.linkedin.com/in/santhosh-vs14" target="_blank">linkedin.com/in/santhosh-vs14</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="reveal" data-delay="400">
+      © <span id="year"></span> Santhosh VS — Built with care • Dark premium theme
     </footer>
-  </div>
+  </main>
+
+  <!-- SCRIPTS: micro animations, typed text, reveal on scroll -->
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mini "typed" effect (non-blocking, small)
+    (function typed(){
+      const words = ['Java • Web • ML', 'Clean Code', 'User-focused UX', 'Open to Collaborations'];
+      const el = document.getElementById('typed');
+      let w=0, i=0;
+      function tick(){
+        const word = words[w];
+        el.textContent = word.slice(0, ++i);
+        if(i === word.length+1){
+          setTimeout(()=>{ i=0; w=(w+1)%words.length; tick(); }, 900);
+        } else {
+          setTimeout(tick, 70);
+        }
+      }
+      if(el) tick();
+    })();
+
+    // 3D mouse parallax for the hero card
+    (function cardParallax(){
+      const card = document.getElementById('card');
+      if(!card) return;
+      const rect = () => card.getBoundingClientRect();
+      function move(e){
+        const r = rect();
+        const cx = r.left + r.width/2;
+        const cy = r.top + r.height/2;
+        const dx = (e.clientX - cx) / r.width;
+        const dy = (e.clientY - cy) / r.height;
+        const rx = -dy * 8; // rotate X
+        const ry = dx * 8; // rotate Y
+        card.style.transform = `translateY(-6px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(8px)`;
+      }
+      function reset(){ card.style.transform = ''; }
+      window.addEventListener('mousemove', move);
+      window.addEventListener('mouseleave', reset);
+      // mobile: remove heavy listeners
+    })();
+
+    // reveal on scroll
+    (function revealOnScroll(){
+      const els = document.querySelectorAll('.reveal');
+      function reveal(){
+        const vh = window.innerHeight;
+        els.forEach(el=>{
+          const rect = el.getBoundingClientRect();
+          const delay = parseInt(el.dataset.delay || 0, 10);
+          if(rect.top < vh - 80){
+            setTimeout(()=>el.classList.add('show'), delay);
+          }
+        });
+      }
+      window.addEventListener('scroll', reveal);
+      window.addEventListener('resize', reveal);
+      reveal();
+    })();
+
+    // small accessibility: smooth focus outlines on keyboard nav
+    (function focusOutline(){
+      function handleFirstTab(e){
+        if(e.key === 'Tab'){
+          document.body.classList.add('show-focus');
+          window.removeEventListener('keydown', handleFirstTab);
+        }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+  </script>
 </body>
 </html>
